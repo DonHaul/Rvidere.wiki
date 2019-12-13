@@ -1,1 +1,1 @@
-Simply `ssh` to one of the ips show on the  `sysconfig.txt` file, and you are gucci.
+Simply `ssh` to one of the ips shown on the  `sysconfig.txt` file, and you are gucci.
