@@ -1,0 +1,22 @@
+It is possible to add to the existing any sort of camera as long as its manufacturer developed a ROS Sdk, for the system to interact with it. In case it didn't a ROS interface will have to be build to that camera.
+
+### Adding another RealSense ZR300 + Upboard unit
+
+1. Configure the Upboard IP to be static (check the other Upboads `/etc/network/interfaces` file) and reboot. Confirm with `ifconfig` that it was correctly set up.
+2. Run `setupupb.sh UPBOARD_IP` where UPBOARD_IP is the IP you configured in the previous step
+ - This will install ROS, the realsense ROS SDK, tmux and it will clone this repo onto the Upboard.
+3. Find the camera unique identifier (Serial ID), to do this:
+   1. Start ros with `roscore` on the server
+   2. Do `roslaunch realsense_camera zr300_nodelet_rgbd.launch` in the upboard connected to the new camera.
+   3. Look for the Serial Number, in the console:  ![Rvidere](https://github.com/DonHaul/Rvidere/blob/master/media/serialid.png)
+4. Create a launch file in `catkin_ws/src/launch` names `CAMERA_NAME.launch`
+It should be like so
+```
+<launch>
+  <include file="$(find realsense_camera)/launch/zr300_nodelet_rgbd.launch">
+	<arg name="camera" value="CAMERA_NAME" />
+	<arg name="serial_no" value="SERIAL_NUMBER" />
+  </include>
+</launch>
+```
+5. Finally go to the instance of this repo in that UpBoard and add the ip, name, and camera name to the already existing list in `sysconfig.txt`, do the same in the repo instance on the server
