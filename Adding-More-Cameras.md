@@ -20,3 +20,13 @@ It should be like so
 </launch>
 ```
 5. Finally go to the instance of this repo in that UpBoard and add the ip, name, and camera name to the already existing list in `sysconfig.txt`, do the same in the repo instance on the server
+
+### Adding another Camera Model on an already existing Upboard or server on this ROS network
+
+1. Install the ROS sdk for that Camera on the computer it will be plugged into
+
+2. Find the camera id, look in the (ROS sdk for that camera how to obtain it)
+
+3. Create a launch file as specified above.
+
+4. To launch that camera, you have to run that launchfile, after you have started the whole system.
