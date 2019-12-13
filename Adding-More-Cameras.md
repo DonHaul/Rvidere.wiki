@@ -4,7 +4,7 @@ It is possible to add to the existing any sort of camera as long as its manufact
 
 1. Configure the Upboard IP to be static (check the other Upboads `/etc/network/interfaces` file) and reboot. Confirm with `ifconfig` that it was correctly set up.
 2. Run `setupupb.sh UPBOARD_IP` where UPBOARD_IP is the IP you configured in the previous step
- - This will install ROS, the realsense ROS SDK, tmux and it will clone this repo onto the Upboard.
+    - This will install ROS, the realsense ROS SDK, tmux and it will clone this repo onto the Upboard.
 3. Find the camera unique identifier (Serial ID), to do this:
    1. Start ros with `roscore` on the server
    2. Do `roslaunch realsense_camera zr300_nodelet_rgbd.launch` in the upboard connected to the new camera.
